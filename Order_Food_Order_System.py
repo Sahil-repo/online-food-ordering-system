@@ -10,7 +10,7 @@ def add_item():
     item = input("Enter Food Name: ").title()
 
     if item not in menu:
-        print("Item not available")
+        print("Item not available. Menu: Burger, Pizza, Fries, Cokee")
         return
     try:
         quantity = int(input("Enter quantity: "))
@@ -23,7 +23,7 @@ def add_item():
 
     cart[item] = cart.get(item, 0) + quantity
     subtotal = sum(menu[i] * q for i, q in cart.items())
-    print(f"{item} * {quantity} added to cart | Cart subtotal: {subtotal}")
+    print(f"{item} x{quantity} added to cart | Cart subtotal: {subtotal}")
 
 def remove_item():
     item = input("Enter item to remove: ").title()
@@ -41,8 +41,6 @@ def checkout():
 
     subtotal = sum(menu[i] * q for i, q in cart.items())
 
-    # for item in cart:
-    #     subtotal += menu[item] * cart[item]
 
     coupon = input("Enter coupon (SAVE10 or NO): ").upper()
 
@@ -52,7 +50,7 @@ def checkout():
     elif coupon == "NO":
         discount = 0
     else:
-        print("Invalid coupon code. Order cannot be processed.")
+        print("Invalid coupon code. Only SAVE10 is accepted.")
         return
 
     amount = subtotal - discount
@@ -71,6 +69,8 @@ def checkout():
     print(f"Gst(5%): {gst:.2f}")
     print(f"Delivery: {delivery:.2f}")
     print(f"Total: {total:.2f}")
+
+    cart.clear()
 
 while True:
     print("1. Show Menu")
